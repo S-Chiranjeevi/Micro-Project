@@ -34,6 +34,7 @@ public class Main {
             System.out.println("7. Return Item");
             System.out.println("8. View History");
             System.out.println("9. Borrowed Item Count");
+            System.out.println("10. Add Book");
             System.out.println("0. Exit");
             System.out.print("Enter choice: ");
 
@@ -135,6 +136,35 @@ public class Main {
 
                 case 9:
                     System.out.println("Borrowed items: " + user.getBorrowedCount() + " / " + User.LIMIT);
+                    break;
+
+                case 10:
+                    System.out.print("Enter ISBN: ");
+                    String isbn = sc.nextLine().trim();
+                    if (lib.search(isbn, true) != null) {
+                        System.out.println("An item with ISBN " + isbn + " already exists!");
+                        break;
+                    }
+                    System.out.print("Enter title: ");
+                    String title = sc.nextLine().trim();
+                    System.out.print("Enter author: ");
+                    String author = sc.nextLine().trim();
+                    System.out.print("Enter publication year: ");
+                    int addYear;
+                    try {
+                        addYear = Integer.parseInt(sc.nextLine().trim());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid year!");
+                        break;
+                    }
+                    System.out.print("Enter media type (Physical/Digital): ");
+                    String mediaType = sc.nextLine().trim();
+                    if (!mediaType.equalsIgnoreCase("Physical") && !mediaType.equalsIgnoreCase("Digital")) {
+                        System.out.println("Invalid media type! Must be Physical or Digital.");
+                        break;
+                    }
+                    lib.addItem(new Book(isbn, title, author, addYear, mediaType));
+                    System.out.println("Book added successfully!");
                     break;
 
                 case 0:
